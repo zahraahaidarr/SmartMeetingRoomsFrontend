@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Review Minutes - Smart Meeting Room System</title>
+  <meta content="" name="description">
+  <meta content="" name="keywords">
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+  <!-- NiceAdmin CSS (placeholder) -->
+  <link href="assets/css/style.css" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link href="assets/css/custom.css" rel="stylesheet">
+</head>
+
+<body>
+  <!-- Header -->
+  <header id="header" class="header fixed-top d-flex align-items-center">
+    <div class="d-flex align-items-center justify-content-between">
+      <a href="index.html" class="logo d-flex align-items-center">
+        <i class="bi bi-calendar-event"></i>
+        <span class="d-none d-lg-block">SmartMeet</span>
+      </a>
+      <i class="bi bi-list toggle-sidebar-btn"></i>
+    </div>
+
+    <nav class="header-nav ms-auto">
+      <ul class="d-flex align-items-center">
+        <li class="nav-item">
+          <button class="nav-link nav-icon" id="btnToggleRTL" aria-label="Toggle RTL">
+            <i class="bi bi-arrow-left-right"></i>
+          </button>
+        </li>
+        <li class="nav-item dropdown pe-3">
+          <a class="nav-link nav-profile d-flex align-items-center pe-0" href="#" data-bs-toggle="dropdown">
+            <img src="assets/img/profile-img.jpg" alt="Profile" class="rounded-circle">
+            <span class="d-none d-md-block dropdown-toggle ps-2">John Doe</span>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" href="pages-login.html"><i class="bi bi-box-arrow-right"></i> Sign Out</a></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Sidebar -->
+  <aside id="sidebar" class="sidebar">
+    <ul class="sidebar-nav" id="sidebar-nav">
+      <li class="nav-item">
+        <a class="nav-link collapsed" href="index.html">
+          <i class="bi bi-grid"></i>
+          <span>Dashboard</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link collapsed" href="booking.html">
+          <i class="bi bi-calendar-plus"></i>
+          <span>Book Meeting</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link collapsed" href="active-meeting.html">
+          <i class="bi bi-camera-video"></i>
+          <span>Active Meeting</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link collapsed" href="minutes.html">
+          <i class="bi bi-journal-text"></i>
+          <span>Minutes</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="review.html">
+          <i class="bi bi-search"></i>
+          <span>Review</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link collapsed" href="admin-rooms.html">
+          <i class="bi bi-gear"></i>
+          <span>Admin</span>
+        </a>
+      </li>
+    </ul>
+  </aside>
+
+  <!-- Main Content -->
+  <main id="main" class="main">
+    <div class="pagetitle">
+      <h1>Review Past Meetings</h1>
+      <nav>
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+          <li class="breadcrumb-item active">Review</li>
+        </ol>
+      </nav>
+    </div>
+
+    <section class="section">
+      <!-- Filters -->
+      <div class="row">
+        <div class="col-12">
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title">Filters</h5>
+              
+              <div class="row g-3">
+                <div class="col-md-3">
+                  <label for="filterFrom" class="form-label">From Date</label>
+                  <input type="date" class="form-control" id="filterFrom" aria-label="Filter from date">
+                </div>
+                <div class="col-md-3">
+                  <label for="filterTo" class="form-label">To Date</label>
+                  <input type="date" class="form-control" id="filterTo" aria-label="Filter to date">
+                </div>
+                <div class="col-md-3">
+                  <label for="filterKeyword" class="form-label">Search</label>
+                  <input type="text" class="form-control" id="filterKeyword" 
+                         placeholder="Search meetings..." aria-label="Search keyword">
+                </div>
+                <div class="col-md-3">
+                  <label for="filterAttendee" class="form-label">Attendee</label>
+                  <select class="form-select" id="filterAttendee" aria-label="Filter by attendee">
+                    <option value="">All attendees</option>
+                    <option value="john">John Doe</option>
+                    <option value="jane">Jane Smith</option>
+                    <option value="mike">Mike Johnson</option>
+                  </select>
+                </div>
+                <div class="col-md-12">
+                  <button class="btn btn-primary" id="btnApplyFilters" aria-label="Apply filters">
+                    <i class="bi bi-funnel me-2"></i>Apply Filters
+                  </button>
+                  <button class="btn btn-outline-secondary ms-2" id="btnClearFilters" aria-label="Clear filters">
+                    <i class="bi bi-x-circle me-2"></i>Clear
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Past Meetings Table -->
+      <div class="row">
+        <div class="col-12">
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title">Past Meetings</h5>
+              
+              <div class="table-responsive">
+                <table class="table table-striped" id="tblPastMeetings">
+                  <thead>
+                    <tr>
+                      <th>Date</th>
+                      <th>Title</th>
+                      <th>Attendees</th>
+                      <th>Summary</th>
+                      <th>Action Items</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>2024-01-10</td>
+                      <td>Team Standup</td>
+                      <td>
+                        <div class="d-flex flex-wrap gap-1">
+                          <span class="badge bg-secondary">John</span>
+                          <span class="badge bg-secondary">Jane</span>
+                          <span class="badge bg-secondary">Mike</span>
+                        </div>
+                      </td>
+                      <td>
+                        <small>Discussed project progress and upcoming deadlines...</small>
+                      </td>
+                      <td>
+                        <span class="badge bg-warning">2 Pending</span>
+                        <span class="badge bg-success">1 Done</span>
+                      </td>
+                      <td>
+                        <div class="btn-group" role="group">
+                          <button class="btn btn-sm btn-outline-primary" aria-label="Edit meeting">
+                            <i class="bi bi-pencil"></i>
+                          </button>
+                          <button class="btn btn-sm btn-outline-info" id="btnExportPdf-1" aria-label="Export as PDF">
+                            <i class="bi bi-file-earmark-pdf"></i>
+                          </button>
+                          <button class="btn btn-sm btn-outline-success" id="btnExportDoc-1" aria-label="Export as DOC">
+                            <i class="bi bi-file-earmark-word"></i>
+                          </button>
+                          <button class="btn btn-sm btn-outline-secondary" aria-label="Share meeting">
+                            <i class="bi bi-share"></i>
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>2024-01-08</td>
+                      <td>Client Presentation</td>
+                      <td>
+                        <div class="d-flex flex-wrap gap-1">
+                          <span class="badge bg-secondary">John</span>
+                          <span class="badge bg-secondary">Sarah</span>
+                        </div>
+                      </td>
+                      <td>
+                        <small>Presented Q4 results to client, received positive feedback...</small>
+                      </td>
+                      <td>
+                        <span class="badge bg-success">3 Done</span>
+                      </td>
+                      <td>
+                        <div class="btn-group" role="group">
+                          <button class="btn btn-sm btn-outline-primary" aria-label="Edit meeting">
+                            <i class="bi bi-pencil"></i>
+                          </button>
+                          <button class="btn btn-sm btn-outline-info" id="btnExportPdf-2" aria-label="Export as PDF">
+                            <i class="bi bi-file-earmark-pdf"></i>
+                          </button>
+                          <button class="btn btn-sm btn-outline-success" id="btnExportDoc-2" aria-label="Export as DOC">
+                            <i class="bi bi-file-earmark-word"></i>
+                          </button>
+                          <button class="btn btn-sm btn-outline-secondary" aria-label="Share meeting">
+                            <i class="bi bi-share"></i>
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>2024-01-05</td>
+                      <td>Budget Review</td>
+                      <td>
+                        <div class="d-flex flex-wrap gap-1">
+                          <span class="badge bg-secondary">Jane</span>
+                          <span class="badge bg-secondary">Mike</span>
+                          <span class="badge bg-secondary">Sarah</span>
+                        </div>
+                      </td>
+                      <td>
+                        <small>Reviewed Q1 budget allocation and approved changes...</small>
+                      </td>
+                      <td>
+                        <span class="badge bg-warning">1 Pending</span>
+                        <span class="badge bg-success">2 Done</span>
+                      </td>
+                      <td>
+                        <div class="btn-group" role="group">
+                          <button class="btn btn-sm btn-outline-primary" aria-label="Edit meeting">
+                            <i class="bi bi-pencil"></i>
+                          </button>
+                          <button class="btn btn-sm btn-outline-info" id="btnExportPdf-3" aria-label="Export as PDF">
+                            <i class="bi bi-file-earmark-pdf"></i>
+                          </button>
+                          <button class="btn btn-sm btn-outline-success" id="btnExportDoc-3" aria-label="Export as DOC">
+                            <i class="bi bi-file-earmark-word"></i>
+                          </button>
+                          <button class="btn btn-sm btn-outline-secondary" aria-label="Share meeting">
+                            <i class="bi bi-share"></i>
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- Pagination -->
+              <nav aria-label="Past meetings pagination">
+                <ul class="pagination justify-content-center" id="paginationReview">
+                  <li class="page-item disabled">
+                    <a class="page-link" href="#" aria-label="Previous">
+                      <span aria-hidden="true">&laquo;</span>
+                    </a>
+                  </li>
+                  <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                  <li class="page-item"><a class="page-link" href="#">2</a></li>
+                  <li class="page-item"><a class="page-link" href="#">3</a></li>
+                  <li class="page-item">
+                    <a class="page-link" href="#" aria-label="Next">
+                      <span aria-hidden="true">&raquo;</span>
+                    </a>
+                  </li>
+                </ul>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer id="footer" class="footer">
+    <div class="copyright">
+      &copy; Copyright <strong><span>SmartMeet</span></strong>. All Rights Reserved
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- NiceAdmin JS (placeholder) -->
+  <script src="assets/js/main.js"></script>
+  <!-- Custom JS -->
+  <script src="assets/js/custom.js"></script>
+</body>
+</html>

@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Book Meeting - Smart Meeting Room System</title>
+  <meta content="" name="description">
+  <meta content="" name="keywords">
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+  <!-- NiceAdmin CSS (placeholder) -->
+  <link href="assets/css/style.css" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link href="assets/css/custom.css" rel="stylesheet">
+</head>
+
+<body>
+  <!-- Header -->
+  <header id="header" class="header fixed-top d-flex align-items-center">
+    <div class="d-flex align-items-center justify-content-between">
+      <a href="index.html" class="logo d-flex align-items-center">
+        <i class="bi bi-calendar-event"></i>
+        <span class="d-none d-lg-block">SmartMeet</span>
+      </a>
+      <i class="bi bi-list toggle-sidebar-btn"></i>
+    </div>
+
+    <nav class="header-nav ms-auto">
+      <ul class="d-flex align-items-center">
+        <li class="nav-item">
+          <button class="nav-link nav-icon" id="btnToggleRTL" aria-label="Toggle RTL">
+            <i class="bi bi-arrow-left-right"></i>
+          </button>
+        </li>
+        <li class="nav-item dropdown pe-3">
+          <a class="nav-link nav-profile d-flex align-items-center pe-0" href="#" data-bs-toggle="dropdown">
+            <img src="assets/img/profile-img.jpg" alt="Profile" class="rounded-circle">
+            <span class="d-none d-md-block dropdown-toggle ps-2">John Doe</span>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" href="pages-login.html"><i class="bi bi-box-arrow-right"></i> Sign Out</a></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Sidebar -->
+  <aside id="sidebar" class="sidebar">
+    <ul class="sidebar-nav" id="sidebar-nav">
+      <li class="nav-item">
+        <a class="nav-link collapsed" href="index.html">
+          <i class="bi bi-grid"></i>
+          <span>Dashboard</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="booking.html">
+          <i class="bi bi-calendar-plus"></i>
+          <span>Book Meeting</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link collapsed" href="active-meeting.html">
+          <i class="bi bi-camera-video"></i>
+          <span>Active Meeting</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link collapsed" href="minutes.html">
+          <i class="bi bi-journal-text"></i>
+          <span>Minutes</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link collapsed" href="review.html">
+          <i class="bi bi-search"></i>
+          <span>Review</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link collapsed" href="admin-rooms.html">
+          <i class="bi bi-gear"></i>
+          <span>Admin</span>
+        </a>
+      </li>
+    </ul>
+  </aside>
+
+  <!-- Main Content -->
+  <main id="main" class="main">
+    <div class="pagetitle">
+      <h1>Book Meeting Room</h1>
+      <nav>
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+          <li class="breadcrumb-item active">Book Meeting</li>
+        </ol>
+      </nav>
+    </div>
+
+    <section class="section">
+      <div class="row">
+        <div class="col-lg-8">
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title">Meeting Details</h5>
+
+              <form class="row g-3" id="bookingForm">
+                <div class="col-md-12">
+                  <label for="meetingTitle" class="form-label">Meeting Title</label>
+                  <input type="text" class="form-control" id="meetingTitle" 
+                         placeholder="Enter meeting title" aria-label="Meeting title" required>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="meetingDate" class="form-label">Date & Time</label>
+                  <input type="datetime-local" class="form-control" id="meetingDate" 
+                         aria-label="Meeting date and time" required>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="meetingDuration" class="form-label">Duration (minutes)</label>
+                  <input type="number" class="form-control" id="meetingDuration" 
+                         placeholder="60" min="15" max="480" aria-label="Meeting duration in minutes" required>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="meetingRoom" class="form-label">Meeting Room</label>
+                  <select class="form-select" id="meetingRoom" aria-label="Select meeting room" required>
+                    <option value="">Select a room</option>
+                    <option value="room-a">Conference Room A (8 people)</option>
+                    <option value="room-b">Conference Room B (12 people)</option>
+                    <option value="room-c">Conference Room C (6 people)</option>
+                    <option value="boardroom">Boardroom (20 people)</option>
+                  </select>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="meetingAttendees" class="form-label">Add Attendees</label>
+                  <input type="email" class="form-control" id="meetingAttendees" 
+                         placeholder="Enter email and press Enter" aria-label="Add attendees by email">
+                  <div class="form-text">Press Enter to add each attendee</div>
+                </div>
+
+                <div class="col-12">
+                  <div id="attendeePills" class="d-flex flex-wrap gap-2 mt-2">
+                    <!-- Attendee pills will be added here dynamically -->
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="chkRecurring">
+                    <label class="form-check-label" for="chkRecurring">
+                      Recurring Meeting
+                    </label>
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="chkVideoConf" checked>
+                    <label class="form-check-label" for="chkVideoConf">
+                      Enable Video Conference
+                    </label>
+                  </div>
+                </div>
+
+                <div class="col-12">
+                  <button type="submit" class="btn btn-primary" id="btnBookNow" aria-label="Book meeting now">
+                    <i class="bi bi-calendar-check me-2"></i>Book Now
+                  </button>
+                  <button type="button" class="btn btn-secondary ms-2" id="btnCancel" aria-label="Cancel booking">
+                    <i class="bi bi-x-circle me-2"></i>Cancel
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4">
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title">Room Availability</h5>
+              
+              <!-- Legend -->
+              <div class="d-flex gap-3 mb-3">
+                <div class="d-flex align-items-center">
+                  <div class="bg-success rounded" style="width: 12px; height: 12px;"></div>
+                  <small class="ms-1">Available</small>
+                </div>
+                <div class="d-flex align-items-center">
+                  <div class="bg-danger rounded" style="width: 12px; height: 12px;"></div>
+                  <small class="ms-1">Booked</small>
+                </div>
+              </div>
+
+              <!-- Room Availability Grid -->
+              <div class="table-responsive">
+                <table class="table table-sm" id="gridRoomAvailability">
+                  <thead>
+                    <tr>
+                      <th>Time</th>
+                      <th>Room A</th>
+                      <th>Room B</th>
+                      <th>Room C</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>9:00</td>
+                      <td><span class="badge bg-success">Free</span></td>
+                      <td><span class="badge bg-danger">Busy</span></td>
+                      <td><span class="badge bg-success">Free</span></td>
+                    </tr>
+                    <tr>
+                      <td>10:00</td>
+                      <td><span class="badge bg-danger">Busy</span></td>
+                      <td><span class="badge bg-danger">Busy</span></td>
+                      <td><span class="badge bg-success">Free</span></td>
+                    </tr>
+                    <tr>
+                      <td>11:00</td>
+                      <td><span class="badge bg-success">Free</span></td>
+                      <td><span class="badge bg-success">Free</span></td>
+                      <td><span class="badge bg-success">Free</span></td>
+                    </tr>
+                    <tr>
+                      <td>12:00</td>
+                      <td><span class="badge bg-success">Free</span></td>
+                      <td><span class="badge bg-success">Free</span></td>
+                      <td><span class="badge bg-danger">Busy</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer id="footer" class="footer">
+    <div class="copyright">
+      &copy; Copyright <strong><span>SmartMeet</span></strong>. All Rights Reserved
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- NiceAdmin JS (placeholder) -->
+  <script src="assets/js/main.js"></script>
+  <!-- Custom JS -->
+  <script src="assets/js/custom.js"></script>
+</body>
+</html>
